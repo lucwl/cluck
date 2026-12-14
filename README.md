@@ -81,6 +81,12 @@ cabal build
 
 Binary is located in ./dist-newstyle/build
 
+To run the tests:
+
+```
+cabal test
+```
+
 ```
 ./cluck <input file>.c
 ```

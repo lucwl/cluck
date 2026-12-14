@@ -3,14 +3,14 @@ module Sast where
 import Ast
 import Data.Text (Text)
 
-newtype SProgram = SProgram [SDecl] deriving (Show)
+newtype SProgram = SProgram [SDecl] deriving (Show, Eq)
 
 data SDecl
   = SVariableDecl Type Identifier (Maybe SExpr)
   | SFunctionDecl Type Identifier [Arg] (Maybe SStmt)
-  deriving (Show)
+  deriving (Show, Eq)
 
-data SSwitchCase = SSwitchCase SExpr [SStmt] deriving (Show)
+data SSwitchCase = SSwitchCase SExpr [SStmt] deriving (Show, Eq)
 
 data SStmt
   = SVariableDeclStmt Type Identifier (Maybe SExpr)
@@ -24,7 +24,7 @@ data SStmt
   | SReturnStmt (Maybe SExpr)
   | SBreakStmt
   | SContinueStmt
-  deriving (Show)
+  deriving (Show, Eq)
 
 -- defining the SExpr enables type information to be annotated onto the AST, enabling type checking
 type SExpr = (Type, SExpr')

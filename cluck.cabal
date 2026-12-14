@@ -98,3 +98,40 @@ executable cluck
                         RecursiveDo,
                         TupleSections
     ld-options: -Wl,-rpath -Wl,$ORIGIN
+
+test-suite cluck-test
+    import:           warnings
+    type:             exitcode-stdio-1.0
+    main-is:          Main.hs
+
+    -- the compiler is an executable, so the source is built directly into the tests
+    hs-source-dirs:   tests, src
+    other-modules:    ParserTests
+                      SemantTests
+                      CfgTests
+                      CodegenTests
+                      HeaderTests
+                      Parser
+                      Ast
+                      Sast
+                      Codegen
+                      Semant
+                      Cfg
+
+    build-depends:    base,
+                      HUnit,
+                      megaparsec,
+                      parser-combinators,
+                      text,
+                      containers,
+                      llvm-hs-pure,
+                      mtl,
+                      string-conversions,
+                      bytestring
+    default-language: Haskell2010
+
+    default-extensions: OverloadedStrings,
+                        ConstraintKinds,
+                        FlexibleContexts,
+                        RecursiveDo,
+                        TupleSections

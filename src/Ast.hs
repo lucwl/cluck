@@ -6,7 +6,7 @@ import Text.Printf (printf)
 
 type Identifier = Text
 
-newtype Program = Program [Decl] deriving (Show)
+newtype Program = Program [Decl] deriving (Show, Eq)
 
 data Type
   = Char
@@ -32,11 +32,11 @@ instance Show Type where
 data Decl
   = VariableDecl Type Identifier (Maybe Expr)
   | FunctionDecl Type Identifier [Arg] (Maybe Stmt)
-  deriving (Show)
+  deriving (Show, Eq)
 
 type Arg = (Type, Identifier)
 
-data SwitchCase = SwitchCase Expr [Stmt] deriving (Show)
+data SwitchCase = SwitchCase Expr [Stmt] deriving (Show, Eq)
 
 data Stmt
   = VariableDeclStmt Type Identifier (Maybe Expr)
@@ -51,7 +51,7 @@ data Stmt
   | ReturnStmt (Maybe Expr)
   | BreakStmt
   | ContinueStmt
-  deriving (Show)
+  deriving (Show, Eq)
 
 data Expr
   = CharLiteral Char
